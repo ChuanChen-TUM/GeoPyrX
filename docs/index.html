@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GeoPyrX: following model explanations across spatial scales</title>
-<meta name="description" content="GeoPyrX pairs the explanations of geospatial machine learning models fitted at different spatial supports on a common geographical reference, and measures what persists and what reverses.">
+<title>GeoPyrX: following model explanations across spatial representations</title>
+<meta name="description" content="GeoPyrX pairs the explanations of geospatial machine learning models from different spatial representations on a common geographical reference, and measures what persists and what reverses.">
 <meta property="og:title" content="GeoPyrX">
-<meta property="og:description" content="A pyramid XAI framework for quantifying the change of local explanations across spatial representation scales.">
+<meta property="og:description" content="A pyramid XAI framework for quantifying the change of local explanations across spatial representations.">
 <meta property="og:image" content="assets/fig1.webp">
 <meta name="color-scheme" content="light">
 <style>
@@ -149,7 +149,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="#transitions">Transitions</a>
       <a href="#design">Experiments</a>
       <a href="#results">Results</a>
+      <a href="#supplement">Supplement</a>
       <a href="#conclusions">Conclusions</a>
+      <a href="https://github.com/ChuanChen-TUM/GeoPyrX">GitHub</a>
     </nav>
   </div>
 </header>
@@ -159,10 +161,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <div class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker">Explainable AI · Spatial scale</p>
+      <p class="kicker">Explainable AI · Spatial representation</p>
       <h1>Geo<em>Pyr</em>X</h1>
-      <p class="sub">A pyramid XAI framework for quantifying the change of local explanations across spatial representation scales</p>
-      <p class="lede">Predictor rankings and dependence curves can stay similar from one spatial support to the next while the signed contribution at a given place changes direction. GeoPyrX matches explanations to the same places and measures that change.</p>
+      <p class="sub">A pyramid XAI framework for quantifying the change of local explanations across spatial representations</p>
+      <p class="lede">Predictor rankings and dependence curves can stay similar from one grid resolution or zoning to the next while the signed contribution at a given place changes direction. This is the modifiable areal unit problem carried over to model explanations. GeoPyrX matches explanations to the same places and measures it.</p>
       <!-- AUTHORS: the manuscript file contains no author list, so none is shown.
            To add one, uncomment and edit the next line (leave it out during double-blind review).
       <p class="lede" style="margin-top:18px;color:var(--ink)">Author One, Author Two · Affiliation</p>
@@ -183,7 +185,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="stat"><b>348</b><span>predictor × support-pair comparisons, from 18 models in three cities</span></div>
     <div class="stat"><b>33.6<small>%</small></b><span>median share of matched centers whose contribution reverses sign, raster LST</span></div>
     <div class="stat"><b>185<small> / 216</small></b><span>raster LST comparisons where more than 10% of centers reverse</span></div>
-    <div class="stat"><b>71.6<small>% vs 32.5%</small></b><span>block area reversing at some step vs. between the end supports (population density, Munich inflow)</span></div>
+    <div class="stat"><b>57<small>% vs 23%</small></b><span>median reversal where a center and its coarse cell straddle a zero of the contribution curve vs. elsewhere</span></div>
   </div>
 </div>
 
@@ -191,8 +193,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">Abstract</p>
     <div class="abstract">
-      <p>Explanations of geospatial machine learning models are often compared across spatial scales through predictor rankings and dependence curves. These summaries can stay similar while local signed contributions change. We present GeoPyrX, a framework that pairs model explanations from different spatial supports on a common geographical reference and compares them at three levels: global importance, conditional contribution distributions and local transitions in contribution sign and magnitude. A diagnostic package tests whether the detected changes exceed refit variation and whether they arise when the inputs or the model change. We evaluated GeoPyrX in a two-by-two design that crosses urban land surface temperature (LST) and bike-sharing inflow with regular grids and irregular polygons. Three or four of the five leading LST predictors persisted in each grid comparison, yet more than 10% of matched centers reversed sign in 185 of 216 comparisons, with a median of 33.6%, and inflow reversal had medians of 34.9% on grids and 33.3% on polygons. Wuhan albedo kept second rank and nearly coincident conditional curves from 30 to 100 m while reversing at 14.6% of centers. Comparing only two supports missed part of this change. Population density in Munich reversed at some step over 71.6% of block area but at 32.5% between the end supports. Reversal exceeded refit variation wherever refits were run, and in five of six applications the change of inputs produced at least as much reversal as the change of model. GeoPyrX makes the transfer of explanations across spatial scales measurable.</p>
-      <p class="keywords"><b>Key words:</b> GeoPyrX · Spatial scales · Explainable artificial intelligence</p>
+      <p>Geospatial analyses often model one area on several spatial representations, such as grid resolutions or zonings, and compare the explanations of black-box models through predictor rankings and dependence curves. These summaries can stay similar while local signed contributions change, a form of the modifiable areal unit problem (MAUP) in model explanations that has not been measured. We present GeoPyrX, which pairs explanations from different spatial representations on a common geographical reference and compares them at three levels: global importance, conditional contribution distributions and local transitions in sign and magnitude. Diagnostics test whether changes exceed refit variation and arise from the inputs or the model. Our two-by-two evaluation crossed urban land surface temperature (LST) and bike-sharing inflow with regular grids and irregular polygons. Although three or four of the five leading LST predictors persisted in each grid comparison, more than 10% of matched centers reversed sign in 185 of 216 comparisons (median 33.6%), and inflow medians were 34.9% on grids and 33.3% on polygons. Wuhan albedo kept second rank and nearly coincident conditional curves from 30 to 100 m while reversing at 14.6% of centers. Centers whose own and coarse-cell values straddled a zero of the conditional contribution curve reversed at 57%, against 23% elsewhere. Reversal exceeded refit variation wherever refits were run, and in five of six applications the change of inputs produced at least as much reversal as the change of model. Explanations thus belong to a model and its spatial representation, and GeoPyrX makes their transfer measurable.</p>
+      <p class="keywords"><b>Key words:</b> GeoPyrX · Spatial representation · Explainable artificial intelligence · Modifiable areal unit problem</p>
     </div>
   </div>
 </section>
@@ -203,15 +205,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h2>Side-by-side comparison is not correspondence</h2>
     <p class="intro">Single-support XAI explains one model at one support. Parallel multi-resolution XAI sets the resulting rankings and curves next to each other. Neither matches contributions to the same places. GeoPyrX adds that correspondence, so contributions can be followed through adjacent supports and global stability can be checked against local sign change.</p>
     <figure class="fig">
-      <a href="assets/fig1.webp" target="_blank" rel="noopener"><img src="assets/fig1.webp" width="2000" height="1220" alt="Three panels comparing single-support XAI, parallel multi-resolution XAI and GeoPyrX, with six analytical capabilities marked as addressed, partially addressed or not addressed." loading="lazy"></a>
+      <a href="assets/fig1.webp" target="_blank" rel="noopener"><img src="assets/fig1.webp" width="2000" height="1233" alt="Three panels comparing single-support XAI, parallel multi-resolution XAI and GeoPyrX, with six analytical capabilities marked as addressed, partially addressed or not addressed." loading="lazy"></a>
       <figcaption><b>Figure 1.</b> Three ways of explaining a geospatial model across spatial supports. (A) Single-support XAI. (B) Parallel multi-resolution XAI. (C) GeoPyrX, which links the supports through a common geographical reference. Circles mark whether each approach addresses the six analytical capabilities explicitly, partially or not at all.</figcaption>
     </figure>
 
     <div class="grid3" style="margin-top:28px">
       <div class="card"><span class="num">1</span><h3>How much persists?</h3><p>How much of an explanation survives a change of spatial support, from the leading predictors down to the signed contribution at each place.</p></div>
       <div class="card"><span class="num">2</span><h3>Does stability conceal change?</h3><p>Whether a predictor can keep its rank and its dependence curve while its contribution reverses over much of the study area.</p></div>
-      <div class="card"><span class="num">3</span><h3>Is the reversal genuine?</h3><p>Whether reversals exceed refit variation, persist under another SHAP background, and can be traced to the change of inputs or of model.</p></div>
+      <div class="card"><span class="num">3</span><h3>Is the change genuine?</h3><p>A change counts as genuine when it exceeds refit variation, persists under different SHAP backgrounds and can be traced to the inputs or the model.</p></div>
     </div>
+
+    <h3 style="margin-top:40px;font-size:24px">Contributions</h3>
+    <div class="grid3" style="margin-top:14px">
+      <div class="card"><h3>The explanatory MAUP, made measurable</h3><p>Defined operationally as the change of signed contributions at the same places when the spatial representation changes, and measured through a common geographical reference.</p></div>
+      <div class="card"><h3>Three levels and a diagnostic package</h3><p>Together they separate genuine change from refit variation and locate it at the input or the model step.</p></div>
+      <div class="card"><h3>A condition for reversal by aggregation alone</h3><p>A place and its coarse unit lie on opposite sides of a zero crossing of the contribution curve. Reversal concentrates where this condition holds.</p></div>
+    </div>
+    <p class="note">GeoPyrX is implemented in an open-source Python package.</p>
   </div>
 </section>
 
@@ -233,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
 
     <figure class="fig">
-      <a href="assets/fig2.webp" target="_blank" rel="noopener"><img src="assets/fig2.webp" width="2000" height="1147" alt="Workflow diagram: support-specific explanations and geographical correspondence feed three comparison levels, followed by a diagnosis stage." loading="lazy"></a>
+      <a href="assets/fig2.webp" target="_blank" rel="noopener"><img src="assets/fig2.webp" width="2000" height="1145" alt="Workflow diagram: support-specific explanations and geographical correspondence feed three comparison levels, followed by a diagnosis stage." loading="lazy"></a>
       <figcaption><b>Figure 2.</b> Workflow of GeoPyrX.</figcaption>
     </figure>
   </div>
@@ -243,16 +253,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">Level 3 in detail</p>
     <h2>Seven transition states</h2>
-    <p class="intro">Mapped contributions are standardized by the outcome standard deviation of each support, which preserves their sign. For a support pair, the source value <i>u</i> and target value <i>v</i> at the same reference element fall into one of seven states. Values with magnitude at most ε count as inactive, and same-sign pairs are separated by the bounded ratio <i>r</i> = (|<i>v</i>| − |<i>u</i>|) / max(|<i>u</i>|, |<i>v</i>|).</p>
+    <p class="intro">Mapped contributions are standardized by the outcome standard deviation of each support, which preserves their sign. For a support pair, the source value <i>u</i> and target value <i>v</i> at the same reference element fall into one of seven states, and the scale contribution transition SCT puts every case on one bounded scale. Values with magnitude at most ε count as inactive. Same-sign pairs take the ratio <i>r</i> = (|<i>v</i>| − |<i>u</i>|) / max(|<i>u</i>|, |<i>v</i>|). A reversal has |SCT| between 1 and 2: the integer part records that the direction did not survive, and the remainder, min/max, is the reversal depth.</p>
 
     <div class="tablewrap">
       <table>
-        <thead><tr><th>State</th><th>Condition</th><th>Numerical T</th></tr></thead>
+        <thead><tr><th>State</th><th>Condition</th><th>Numerical SCT</th></tr></thead>
         <tbody>
           <tr><td><span class="sw" style="background:#ececec"></span>Inactive</td><td>Both absolute contributions are at or below ε</td><td class="n">0</td></tr>
           <tr><td><span class="sw" style="background:#7fb2e5"></span>Emergence</td><td>Source inactive; target active</td><td class="n">+1</td></tr>
           <tr><td><span class="sw" style="background:#f2a3ad"></span>Disappearance</td><td>Source active; target inactive</td><td class="n">−1</td></tr>
-          <tr><td><span class="sw" style="background:#9b8bd6"></span>Reversal</td><td>Both active, opposite signs</td><td class="n">−1</td></tr>
+          <tr><td><span class="sw" style="background:#9b8bd6"></span>Reversal</td><td>Both active, opposite signs</td><td class="n">±(1 + min/max)</td></tr>
           <tr><td><span class="sw" style="background:#b9c4d6"></span>Stable</td><td>Both active, same sign, |r| ≤ 0.10</td><td class="n">r</td></tr>
           <tr><td><span class="sw" style="background:#f0b95a"></span>Attenuation</td><td>Both active, same sign, r &lt; −0.10</td><td class="n">r</td></tr>
           <tr><td><span class="sw" style="background:#62c7b0"></span>Amplification</td><td>Both active, same sign, r &gt; 0.10</td><td class="n">r</td></tr>
@@ -260,14 +270,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </table>
     </div>
 
-    <div class="explorer" aria-label="Transition state explorer">
+    <div class="explorer" aria-label="Transition state explorer" role="group">
       <div class="plane">
         <canvas id="plane" width="560" height="560" role="img" aria-label="Plane of source and target contributions coloured by transition state"></canvas>
         <div class="axis">source u → &nbsp;·&nbsp; target v ↑ &nbsp;·&nbsp; click or drag</div>
       </div>
       <div class="ctl">
         <h3>Try a pair of contributions</h3>
-        <div class="verdict" aria-live="polite"><i id="vsw"></i><div><strong id="vname">Reversal</strong><span id="vt">T = −1</span></div></div>
+        <div class="verdict" aria-live="polite"><i id="vsw"></i><div><strong id="vname">Reversal</strong><span id="vt">SCT</span></div></div>
         <label for="su">Source contribution u (finer support) <output id="ou"></output></label>
         <input id="su" type="range" min="-1" max="1" step="0.01" value="0.45">
         <label for="sv">Target contribution v (coarser support) <output id="ov"></output></label>
@@ -283,21 +293,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="design">
   <div class="wrap">
     <p class="eyebrow">Experiments</p>
-    <h2>Two responses × two kinds of support</h2>
+    <h2>Two responses × two kinds of spatial representation</h2>
     <p class="intro">The design separates what is modeled from how space is partitioned. Urban land surface temperature from 2019 Landsat products and bike-sharing inflow from 2019 MVG Rad trip records are each modeled on regular grids and on irregular polygons, with three nested supports per setting and one tree-ensemble model per support, explained with TreeSHAP.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Setting</th><th>Response</th><th>Supports (units)</th><th>Model, predictors</th><th>Common reference (weight)</th><th>Comparisons</th></tr></thead>
         <tbody>
-          <tr><td><b>LST, grids</b></td><td>LST, 2019 (°C)</td><td>30-, 100- and 500-m grids in Boston, Munich and Wuhan</td><td>XGBoost, 24</td><td>47,057, 104,743 and 99,523 centers of 30 m (equal)</td><td class="n">216</td></tr>
+          <tr><td><b>LST, grids</b></td><td>LST, 2019 (°C)</td><td>30-, 100- and 500-m grids in Boston (48,779, 8,518, 466), Munich (106,987, 18,903, 1,133) and Wuhan (114,370, 14,735, 1,636)</td><td>XGBoost, 24</td><td>47,057, 104,743 and 99,523 centers of 30 m (equal)</td><td class="n">216</td></tr>
           <tr><td><b>LST, polygons</b></td><td>LST, 2019 (°C)</td><td>Boston Census Blocks (4,021), Block Groups (331), Tracts (95)</td><td>CatBoost, 22</td><td>2,156 Blocks (valid area)</td><td class="n">66</td></tr>
-          <tr><td><b>Inflow, grids</b></td><td>ln(1 + trip ends per km²), 2019</td><td>Munich 100-, 500- and 1,000-m grids (16,800, 672, 168)</td><td>XGBoost, 11</td><td>16,675 cells of 100 m (equal)</td><td class="n">33</td></tr>
-          <tr><td><b>Inflow, polygons</b></td><td>ln(1 + trip ends per km²), 2019</td><td>Munich street blocks (4,180), Viertel (360), Bezirksteile (87)</td><td>XGBoost, 11</td><td>4,158 blocks (area)</td><td class="n">33</td></tr>
+          <tr><td><b>Inflow, grids</b></td><td>ln(1 + trip ends per km²), 2019</td><td>Munich 100-, 500- and 1,000-m grids (16,675, 672, 168)</td><td>XGBoost, 11</td><td>16,675 cells of 100 m (equal)</td><td class="n">33</td></tr>
+          <tr><td><b>Inflow, polygons</b></td><td>ln(1 + trip ends per km²), 2019</td><td>Munich street blocks (4,158), Viertel (360), Bezirksteile (87)</td><td>XGBoost, 11</td><td>4,158 blocks (area)</td><td class="n">33</td></tr>
         </tbody>
         <tfoot><tr><td colspan="5">Total</td><td class="n">348</td></tr></tfoot>
       </table>
     </div>
-    <p class="note">Unit counts refer to the study domain before water-dominated inflow units are removed. Comparisons count predictors × support pairs.</p>
+    <p class="note">Unit counts are the units entering each model, after water-dominated inflow units are removed. Comparisons count predictors × support pairs.</p>
   </div>
 </section>
 
@@ -310,7 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="finding">
       <div class="big">3–4 of 5<small>leading LST predictors kept per grid comparison</small></div>
       <div><h3>Level 1: leading predictors persist while importance is redistributed</h3>
-      <p>Mean top-five retention in the raster models was 0.60 in Boston, 0.73 in Munich and 0.67 in Wuhan. In Wuhan, longitude and albedo held first and second place at all three supports. Boston changed more, with a different ordering of the retained predictors at each support.</p></div>
+      <p>Mean top-five retention in the raster models was 0.60 in Boston, 0.73 in Munich and 0.67 in Wuhan. In Wuhan, longitude and albedo held first and second place at all three supports. Boston changed more: latitude led at 30 and 500 m and impervious surface fraction at 100 m, and retained predictors did not keep their order.</p></div>
     </div>
     <figure class="fig tall">
       <a href="assets/fig3.webp" target="_blank" rel="noopener"><img src="assets/fig3.webp" width="2000" height="2413" alt="Rank heatmaps and importance-share bars of leading predictors at three supports for six applications." loading="lazy"></a>
@@ -320,7 +330,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="finding" style="margin-top:36px">
       <div class="big">0.996<small>weighted correlation, Wuhan albedo curves at 30 and 100 m</small></div>
       <div><h3>Level 2: conditional curves diverge unevenly across supports</h3>
-      <p>The 30- and 100-m albedo curves in Wuhan lay 0.083 °C apart on average, so the two models related albedo to its contribution in almost the same way. In Munich, the curve of impervious surface fraction kept its shape while its range widened from 30 to 100 m. In Boston, the 500-m model did not reproduce the decline at higher elevation that the finer models had learned.</p></div>
+      <p>The 30- and 100-m albedo curves in Wuhan had a Wasserstein distance of 0.088 °C, so the two models related albedo to its contribution in almost the same way. In Munich, the curve of impervious surface fraction kept its shape while its range widened from 30 to 100 m. In Boston, the 500-m model did not reproduce the decline in the contribution of elevation that the finer models had learned.</p></div>
     </div>
     <figure class="fig tall">
       <a href="assets/fig4.webp" target="_blank" rel="noopener"><img src="assets/fig4.webp" width="2600" height="4493" alt="Conditional mean SHAP curves at three supports and conditional Wasserstein distances for one predictor in each of six applications." loading="lazy"></a>
@@ -333,9 +343,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>The same predictor that kept its rank and its curve still changed sign at 14.6% of matched centers. Across the 216 raster comparisons the median reversal fraction was 33.6%, with city medians of 40.2% in Boston, 33.6% in Munich and 29.0% in Wuhan. It was 23.5% of valid area for the Boston polygons, and 34.9% of cells and 33.3% of block area for Munich inflow.</p></div>
     </div>
     <div class="finding">
+      <div class="big">0.40<small>median reversal depth, raster comparisons</small></div>
+      <div><h3>Reversals are not marginal</h3>
+      <p>Across the 214 raster comparisons with any reversal, the weaker side of a typical reversal still carried about two fifths of the stronger magnitude. Strong reversals, with a depth of at least 0.5, covered a median of 9.5% of the reference. The polygon and inflow applications gave median depths of 0.38 to 0.41.</p></div>
+    </div>
+    <div class="finding">
       <div class="big">71.6%<small>vs 32.5% at the endpoints</small></div>
       <div><h3>Two supports are not enough</h3>
-      <p>Population density in the Munich inflow models reversed in at least one step over 71.6% of block area, including 37.7% that reversed in both steps and so kept its sign at the endpoints. Comparing only the finest and coarsest supports captured less than half of the area where the contribution changed sign at some step.</p></div>
+      <p>Population density in the Munich inflow models reversed in at least one step over 71.6% of block area, against an endpoint reversal of 32.5%. Comparing only the finest and coarsest supports captured less than half of the area where its sign changed. For Wuhan albedo, 7.5% of centers reversed in both steps: the 30- and 500-m contributions agreed, and only the 100-m model assigned the opposite sign.</p></div>
     </div>
     <figure class="fig">
       <a href="assets/fig5.webp" target="_blank" rel="noopener"><img src="assets/fig5.webp" width="3200" height="2951" alt="Transition-state maps, state compositions and Sankey diagrams for one predictor in each of six applications." loading="lazy"></a>
@@ -344,15 +359,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
     <h3 style="margin-top:44px;font-size:24px">Diagnostics: the reversals are genuine and arise mainly from the inputs</h3>
     <div class="grid2" style="margin-top:16px">
-      <div class="card"><h3>Global persistence coexists with local reversal</h3><p>Over all 348 comparisons, the Spearman correlation between change in importance share and reversal fraction was −0.11. Of the 30 comparisons that kept a predictor in the top five at both supports, 23 exceeded 10% reversal.</p></div>
-      <div class="card"><h3>Reversal exceeds refit variation</h3><p>In the Wuhan refit experiment, median sign disagreement was 4.5% between refits at one support and 30.1% between supports. The excess was also positive in 64 of 66 Boston polygon comparisons and in 32 of 33 and 33 of 33 inflow comparisons.</p></div>
-      <div class="card"><h3>Reversal persists under every attribution reference</h3><p>Under interventional TreeSHAP with three different backgrounds, Wuhan albedo reversed from 30 to 100 m at 15.1%, 17.9% and 18.5%, against 14.9% under the path-dependent TreeSHAP of the main analysis.</p></div>
-      <div class="card"><h3>Reversal arises mainly at the input step</h3><p>For Wuhan albedo from 30 to 100 m, 72.6% of endpoint reversals arose at the input step alone. Aggregation moved centers across a zero crossing of an almost unchanged curve. In five of the six applications, the change of inputs produced at least as much reversal as the change of model.</p></div>
+      <div class="card"><h3>Global persistence coexists with local reversal</h3><p>Across the 216 raster comparisons, the Spearman correlation between change in importance share and reversal fraction was −0.19, so a change in share said little about how many places would reverse. Of the 30 comparisons that kept a predictor in the top five at both supports, 23 exceeded 10% reversal.</p></div>
+      <div class="card"><h3>Reversal exceeds refit variation</h3><p>In the Wuhan refit experiment, median sign disagreement was 4.5% between refits at one support and 30.1% between supports. The Boston polygons and the Munich inflow models gave median excesses of 16.2 to 26.3 percentage points, positive in 129 of their 132 comparisons.</p></div>
+      <div class="card"><h3>Reversal persists under every attribution reference</h3><p>Under interventional TreeSHAP with three different backgrounds, Wuhan albedo reversed from 30 to 100 m at 15.1%, 17.9% and 18.5%, against 14.9% under path-dependent TreeSHAP on the same anchors.</p></div>
+      <div class="card"><h3>Reversal arises mainly at the input step</h3><p>For Wuhan albedo from 30 to 100 m, 72.6% of endpoint reversals arose at the input step alone. Aggregation moved centers across a zero crossing of an almost unchanged curve. In five of the six applications, the change of inputs produced at least as much reversal as the change of model. In Boston, where the response layers themselves differ across supports, the change appeared at the model step instead.</p></div>
     </div>
     <figure class="fig tall">
       <a href="assets/fig6.webp" target="_blank" rel="noopener"><img src="assets/fig6.webp" width="2400" height="4624" alt="Seven diagnostic panels relating importance-share change, refit disagreement, SHAP background and input and model steps to local reversal." loading="lazy"></a>
-      <figcaption><b>Figure 6.</b> Diagnostics of local reversal. (a) Change in matched importance share against the fraction of reference elements with opposite contribution sign for all 348 comparisons. (b) Sign disagreement across supports against that between two refits at one support. (c) Opposite-sign fraction for Wuhan albedo from 30 to 100 m under the refit null, the original path-dependent TreeSHAP and three SHAP backgrounds. (d) Wuhan albedo conditional mean contribution at 30 and 100 m, with zero crossings shaded. (e) Share of reversals arising at the input step, the model step and near-zero bookkeeping for seven cases. (f) Median reversal at the endpoint, input step, model step, aggregation bound and within-support refit for the six applications. (g) Endpoint against input-step reversal for all 348 comparisons.</figcaption>
+      <figcaption><b>Figure 6.</b> Diagnostics of local reversal. (a) Change in matched importance share against reversal fraction for all 348 comparisons. (b) Sign disagreement across supports against that between two refits at one support. (c) Opposite-sign fraction for Wuhan albedo from 30 to 100 m under the refit null, the original path-dependent TreeSHAP and three SHAP backgrounds. (d) Wuhan albedo conditional mean contribution at 30 and 100 m, with zero crossings shaded. (e) Share of reversals arising at the input step, the model step and near-zero bookkeeping for seven cases. (f) Median reversal at the endpoint, input step, model step, aggregation bound and within-support refit for the six applications. (g) Endpoint against input-step reversal for all 348 comparisons.</figcaption>
     </figure>
+
+    <div class="finding" style="margin-top:36px">
+      <div class="big">57.1%<small>vs 23.2% for the other centers</small></div>
+      <div><h3>Aggregation reverses a contribution where it carries values across a zero crossing</h3>
+      <p>Over the 183 comparisons of continuous thematic predictors in the raster applications, centers whose own value and that of their coarse cell straddled a zero crossing of the coarse curve reversed at a median of 57.1%. Reversal rose from 28.8% in the lowest quintile of within-cell deviation to 51.7% in the highest. Mean within-cell deviation alone was only weakly associated with the reversal fraction (Spearman ρ = 0.13), so heterogeneity mattered where it carried values across a crossing.</p></div>
+    </div>
+    <figure class="fig">
+      <a href="assets/fig7.webp" target="_blank" rel="noopener"><img src="assets/fig7.webp" width="2400" height="948" alt="Map of reversed and straddling centers for Wuhan albedo, reversal by quintile of within-cell deviation, and reversal of straddling against other centers." loading="lazy"></a>
+      <figcaption><b>Figure 7.</b> Zero crossings and sub-pixel heterogeneity in the raster applications. (a) Wuhan albedo from 30 to 100 m in a 2.4-km window. Each 30-m center is colored by whether its contribution reversed and whether its own albedo and that of its 100-m pixel lie on opposite sides of a zero of the 100-m conditional curve, and the outlines mark the 100-m pixels. (b) Reversal by quintile of the within-cell deviation, as medians over comparisons, by city and for Wuhan albedo. (c) Reversal of straddling against other centers for the 174 comparisons that contain both groups, with equality dashed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="supplement">
+  <div class="wrap">
+    <p class="eyebrow">Supplement</p>
+    <h2>Supplementary materials</h2>
+    <p class="intro">The supplement collects the model scores, baselines and settings behind the 18 models, the screening of all 348 comparison cases, the checks behind the SHAP background and the zero-crossing check, together with data sources and methods.</p>
+    <div class="grid2">
+      <div class="card"><h3>S1 · Tables and figures</h3><p>Model scores, baselines and hyperparameters (S1 Tables 1 to 3). Observation counts, reference populations and comparison cases (S1 Table 4). The LST comparison cases that met the matched screen (S1 Table 5). SHAP background checks for Wuhan albedo (S1 Tables 6 and 7). Reversal, refit and step baselines (S1 Tables 8 to 10). The zero-crossing check (S1 Table 11).</p></div>
+      <div class="card"><h3>S2 · Methods and data sources</h3><p>Source datasets and construction of the response and predictors (S2.1), preprocessing and predictive validation (S2.2), comparison settings (S2.3), targeted diagnostic settings (S2.4), the SHAP background diagnostic (S2.5) and zero crossings in the Wuhan albedo example (S2.6).</p></div>
+    </div>
+    <figure class="fig">
+      <a href="assets/figS1.webp" target="_blank" rel="noopener"><img src="assets/figS1.webp" width="1430" height="606" alt="Importance shares at the finer and coarser support and local reversal fractions for selected comparisons in the four settings." loading="lazy"></a>
+      <figcaption><b>S1 Figure 1.</b> Selected matched-reference global and local discrepancies across the four settings. (A) Importance shares at the finer (open) and coarser (filled) support on the same matched reference. (B) Local reversal fractions on the same population. Denominators are centers (LST raster), valid area (LST polygon), cells (inflow grids) and block area (inflow polygons).</figcaption>
+    </figure>
+    <figure class="fig">
+      <a href="assets/figS2.webp" target="_blank" rel="noopener"><img src="assets/figS2.webp" width="1431" height="673" alt="Endpoint reversal, input steps, model step, aggregation bound and refit disagreement for nine LST comparisons." loading="lazy"></a>
+      <figcaption><b>S1 Figure 2.</b> Baselines for the nine LST comparisons that met the matched top-five and ≤2-percentage-point screen. Each row marks the endpoint reversal, the input step of the coarse and the fine model, the model step, the model-free aggregation bound and, where it was run, the within-support refit disagreement. Rows are grouped by application and ordered by endpoint reversal.</figcaption>
+    </figure>
+    <!-- SUPPLEMENT PDF: to offer the full supplement for download, export it from Word as PDF,
+         save it as docs/assets/GeoPyrX_supplementary.pdf and uncomment the next line.
+    <p style="margin-top:20px"><a href="assets/GeoPyrX_supplementary.pdf">Download the supplementary materials (PDF)</a></p>
+    -->
   </div>
 </section>
 
@@ -360,9 +409,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="closing">
       <p class="eyebrow">Conclusions</p>
-      <h2>The spatial unit is part of the explanation</h2>
-      <p>Stable rankings and similar conditional curves are insufficient evidence that an explanation transfers between spatial units. GeoPyrX replaces a single judgment of cross-scale stability with an account of what persists: predictor prominence, conditional behavior, local direction or the trajectory across supports.</p>
-      <p>Cross-scale studies should therefore compare at least three nested supports and report local sign change alongside rankings.</p>
+      <h2>The spatial representation is part of the explanation</h2>
+      <p>Stable rankings and similar conditional curves are insufficient evidence that an explanation transfers between spatial representations. GeoPyrX turns the explanatory MAUP into a measurable quantity and replaces a single judgment of cross-scale stability with an account of what persists: predictor prominence, conditional behavior, local direction or the trajectory across supports.</p>
+      <p>Cross-scale studies should therefore compare at least three nested supports, check that the response layers are consistent aggregates of one another, and report local sign change alongside rankings.</p>
     </div>
   </div>
 </section>
@@ -372,7 +421,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>GeoPyrX · project page</span>
-    <span>Text, tables and figures are taken from the GeoPyrX manuscript.</span>
+    <span>Text, tables and figures are taken from the GeoPyrX manuscript and its supplementary materials.</span>
   </div>
 </footer>
 
@@ -385,7 +434,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     if(a<=e&&b<=e)return['Inactive',0];
     if(a<=e)return['Emergence',1];
     if(b<=e)return['Disappearance',-1];
-    if(u*v<0)return['Reversal',-1];
+    if(u*v<0)return['Reversal',(b>a?1:-1)*(1+Math.min(a,b)/Math.max(a,b))];
     var r=(b-a)/Math.max(a,b);
     return[Math.abs(r)<=D?'Stable':(r<0?'Attenuation':'Amplification'),r];
   }
@@ -416,7 +465,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     var s=classify(u,v,e);
     document.getElementById('vname').textContent=s[0];
     document.getElementById('vsw').style.background=C[s[0]];
-    document.getElementById('vt').textContent='T = '+(s[1]===1?'+1':s[1]===-1?'−1':s[1]===0?'0':fmt(s[1])+'  (r)');
+    var t=s[1],lab=t===0?'0':(t>0?'+':'−')+Math.abs(t).toFixed(2);
+    document.getElementById('vt').textContent='SCT = '+lab+(s[0]==='Reversal'?'  ·  depth '+(Math.abs(t)-1).toFixed(2):(s[0]==='Stable'||s[0]==='Attenuation'||s[0]==='Amplification')?'  (r)':'');
     document.getElementById('ou').textContent=fmt(u);
     document.getElementById('ov').textContent=fmt(v);
     document.getElementById('oe').textContent=e.toFixed(2);

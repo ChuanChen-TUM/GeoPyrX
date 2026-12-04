@@ -1,14 +1,14 @@
 # GeoPyrX
 
-**A pyramid XAI framework for quantifying the change of local explanations across spatial representation scales.**
+**A pyramid XAI framework for quantifying the change of local explanations across spatial representations.**
 
 Project page: https://chuanchen-tum.github.io/GeoPyrX/
 
 ## Overview
 
-Explanations of geospatial machine learning models are often compared across spatial scales through predictor rankings and dependence curves. These summaries can stay similar while local signed contributions change.
+Geospatial analyses often model one area on several spatial representations, such as grid resolutions or zonings, and compare the explanations of black-box models through predictor rankings and dependence curves. These summaries can stay similar while local signed contributions change, a form of the modifiable areal unit problem (MAUP) in model explanations.
 
-GeoPyrX pairs model explanations from different spatial supports on a common geographical reference and compares them at three levels:
+GeoPyrX pairs explanations from different spatial representations on a common geographical reference and compares them at three levels:
 
 1. **Global importance.** Do the same predictors lead?
 2. **Conditional contribution distributions.** Do comparable predictor values keep their contributions?
@@ -21,7 +21,7 @@ A diagnostic package tests whether the detected changes exceed refit variation, 
 ```
 docs/
 ├── index.html      project page (static, no external dependencies)
-├── assets/         figures 1 to 6 of the manuscript
+├── assets/         figures 1 to 7 of the manuscript, S1 Figures 1 and 2
 └── .nojekyll       serves the files as they are, without Jekyll
 ```
 
